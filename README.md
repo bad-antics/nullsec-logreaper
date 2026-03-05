@@ -22,6 +22,25 @@
 
 ---
 
+## 🎬 Demo
+
+<div align="center">
+
+<img src="demo/demo.gif" alt="LogReaper Demo — analyzing a compromised web server" width="800">
+
+<br>
+<sub>LogReaper scanning a compromised web server — detecting SQLi, XSS, LFI, brute force, and privilege escalation in seconds</sub>
+
+</div>
+
+> **Try it yourself:** A sample attack log is included at [`demo/sample-attack.log`](demo/sample-attack.log)
+> ```bash
+> ./logreaper -A demo/sample-attack.log -v
+> ```
+
+---
+
+
 ## 💻 Tech Stack
 
 ### Core
