@@ -1,0 +1,74 @@
+name: 🐛 Bug Report
+description: Report a bug or unexpected behavior in LogReaper
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the details below.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: A clear and concise description of what the bug is.
+      placeholder: "LogReaper crashes when parsing..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior.
+      value: |
+        1. Run `./logreaper ...`
+        2. With log file containing...
+        3. See error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log-sample
+    attributes:
+      label: Log Sample
+      description: A sanitized excerpt of the log file that triggers the issue (remove any sensitive data).
+      render: text
+
+  - type: textarea
+    id: error-output
+    attributes:
+      label: Error Output
+      description: Full terminal output including the error.
+      render: text
+
+  - type: input
+    id: os
+    attributes:
+      label: OS / Distribution
+      placeholder: "Ubuntu 24.04, Arch Linux, etc."
+    validations:
+      required: true
+
+  - type: input
+    id: gcc
+    attributes:
+      label: Compiler Version
+      placeholder: "gcc 13.2.0"
+
+  - type: input
+    id: version
+    attributes:
+      label: LogReaper Version
+      placeholder: "v1.0.0 or commit hash"
+    validations:
+      required: true

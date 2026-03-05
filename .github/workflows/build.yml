@@ -1,0 +1,74 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compiler
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.cc }}
+
+      - name: Build
+        run: make CC=${{ matrix.cc }}
+
+      - name: Verify binary
+        run: ./logreaper --help
+
+      - name: Clean build
+        run: make clean
+
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cppcheck
+        run: sudo apt-get update && sudo apt-get install -y cppcheck
+
+      - name: Run cppcheck
+        run: cppcheck --enable=warning,style,performance --error-exitcode=1 src/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            cc: gcc
+            flags: ""
+          - arch: x86_64-static
+            cc: gcc
+            flags: "STATIC=1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y gcc musl-tools
+
+      - name: Build ${{ matrix.arch }}
+        run: make CC=${{ matrix.cc }} ${{ matrix.flags }}
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp logreaper dist/logreaper-${{ matrix.arch }}
+          chmod +x dist/logreaper-${{ matrix.arch }}
+
+      - name: Upload Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/logreaper-${{ matrix.arch }}

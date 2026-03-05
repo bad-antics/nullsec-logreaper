@@ -1,0 +1,20 @@
+# Build output
+logreaper
+*.o
+
+# Debug builds
+logreaper-debug
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Distribution
+dist/

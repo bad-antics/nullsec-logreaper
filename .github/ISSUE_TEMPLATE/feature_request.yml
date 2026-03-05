@@ -1,0 +1,54 @@
+name: 💡 Feature Request
+description: Suggest a new feature or enhancement for LogReaper
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea to make LogReaper better? We'd love to hear it!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What problem does this solve? What's your use case?
+      placeholder: "When investigating incidents, I need to..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How would you like this to work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any alternative solutions or workarounds you've considered.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New detection pattern
+        - New log format / parser
+        - Output format
+        - Performance
+        - Integration (SIEM, other tools)
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Willing to Contribute?
+      options:
+        - label: I'd be willing to submit a PR for this feature
