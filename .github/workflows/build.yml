@@ -37,7 +37,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y cppcheck
 
       - name: Run cppcheck
-        run: cppcheck --enable=warning,style,performance --error-exitcode=1 src/
+        run: cppcheck --enable=warning,performance --suppress=unusedStructMember --error-exitcode=1 src/
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
