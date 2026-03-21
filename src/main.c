@@ -203,7 +203,12 @@ void add_finding(const char *pattern_name, const char *file, const char *line,
                  int line_num, severity_t sev) {
     if (finding_count >= finding_capacity) {
         finding_capacity = finding_capacity == 0 ? 256 : finding_capacity * 2;
-        findings = realloc(findings, finding_capacity * sizeof(finding_t));
+        finding_t *tmp = realloc(findings, finding_capacity * sizeof(finding_t));
+        if (!tmp) {
+            fprintf(stderr, "logreaper: out of memory\n");
+            return;
+        }
+        findings = tmp;
     }
     
     finding_t *f = &findings[finding_count++];
